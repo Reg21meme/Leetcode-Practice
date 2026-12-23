@@ -4,14 +4,8 @@ class Solution:
         tCounts = dict()
 
         for c in s:
-            if sCounts.get(c, 0) == 0:
-                sCounts[c] = 1
-            else:
-                sCounts[c] += 1
+            sCounts[c] = sCounts.get(c,0) + 1
         for c in t:
-            if tCounts.get(c, 0) == 0:
-                tCounts[c] = 1
-            else:
-                tCounts[c] += 1
+            tCounts[c] = tCounts.get(c,0) + 1
         
         return sCounts == tCounts
