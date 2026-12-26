@@ -2,31 +2,25 @@ class Solution:
     def productExceptSelf(self, nums: list[int]) -> list[int]:
         products = [1] * len(nums)
 
-        prefix = [1] * len(nums)
-        suffix = [1] * len(nums)
-
         for i in range(len(nums)):
             if i == 0:
-                prefix[0] = 1
-                continue
-            if i == 1:
-                prefix[1] = nums[0]
+                products[0] = 1
                 continue
 
-            prefix[i] = nums[i-1] * prefix[i-1] 
-        
+            products[i] = products[i-1] * nums[i-1]
+        ## suffix = 4
+        ## nums = [1,2,3,4]
+        ## [1, 1, 2, 6]
+
+        suffix = 1
         for i in reversed(range(len(nums))):
             if i == len(nums) - 1:
-                suffix[len(nums) - 1] = 1
-                continue
-            if i == len(nums) - 2:
-                suffix[len(nums) - 2] = nums[len(nums) - 1]
+                products[i] = products[i]
+                suffix = nums[i]
                 continue
             
-            suffix[i] = nums[i + 1] * suffix[i + 1]
-        
-        for i in range(len(nums)):
-            products[i] = prefix[i] * suffix[i]
+            products[i] = products[i] * suffix
+            suffix *= nums[i]
         
         return products
 
